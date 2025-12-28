@@ -1,0 +1,380 @@
+/* ============================================
+   GOLDEN HOUR - Romantic Birthday Website
+   Nuansa Sore / Sunset Vibes 🌅
+   POLISHED VERSION
+   ============================================ */
+
+@import "tailwindcss";
+
+/* ============================================
+   CUSTOM FONTS - Modern & Elegant
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+/* ============================================
+   THEME CONFIGURATION
+   ============================================ */
+@theme {
+  /* Golden Hour Color Palette */
+  --color-golden-50: #FFFBEB;
+  --color-golden-100: #FEF3C7;
+  --color-golden-200: #FDE68A;
+  --color-golden-300: #FCD34D;
+  --color-golden-400: #FBBF24;
+  --color-golden-500: #F59E0B;
+  --color-golden-600: #D97706;
+  --color-golden-700: #B45309;
+  --color-golden-800: #92400E;
+  --color-golden-900: #78350F;
+
+  /* Sunset Orange */
+  --color-sunset-50: #FFF7ED;
+  --color-sunset-100: #FFEDD5;
+  --color-sunset-200: #FED7AA;
+  --color-sunset-300: #FDBA74;
+  --color-sunset-400: #FB923C;
+  --color-sunset-500: #F97316;
+  --color-sunset-600: #EA580C;
+  --color-sunset-700: #C2410C;
+
+  /* Warm Neutrals */
+  --color-warm-50: #FDFCFB;
+  --color-warm-100: #FAF8F5;
+  --color-warm-200: #F5F0E8;
+  --color-warm-300: #E8DFD0;
+  --color-warm-400: #D4C4AD;
+  --color-warm-500: #B8A485;
+  --color-warm-600: #96805E;
+  --color-warm-700: #6B5B47;
+  --color-warm-800: #4A3F33;
+  --color-warm-900: #2D2620;
+
+  /* Night Sky */
+  --color-night-50: #EEF2FF;
+  --color-night-100: #E0E7FF;
+  --color-night-200: #C7D2FE;
+  --color-night-300: #A5B4FC;
+  --color-night-400: #818CF8;
+  --color-night-500: #6366F1;
+  --color-night-600: #4F46E5;
+  --color-night-700: #4338CA;
+  --color-night-800: #3730A3;
+  --color-night-900: #312E81;
+  --color-night-950: #1E1B4B;
+
+  /* Font Families */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite;
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-meteor: meteor 5s linear infinite;
+}
+
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes meteor {
+  0% {
+    transform: rotate(215deg) translateX(0);
+    opacity: 1;
+  }
+  70% { opacity: 1; }
+  100% {
+    transform: rotate(215deg) translateX(-500px);
+    opacity: 0;
+  }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 50%, #FFEDD5 100%);
+  color: #4A3F33;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+/* ============================================
+   GRADIENT UTILITIES
+   ============================================ */
+.text-gradient-golden {
+  background: linear-gradient(135deg, #D97706 0%, #EA580C 50%, #B45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient-sunset {
+  background: linear-gradient(180deg, 
+    #FEF3C7 0%, 
+    #FDE68A 20%, 
+    #FDBA74 40%, 
+    #FB923C 60%, 
+    #F97316 80%, 
+    #EA580C 100%
+  );
+}
+
+.bg-gradient-night {
+  background: linear-gradient(180deg,
+    #1E1B4B 0%,
+    #312E81 20%,
+    #3730A3 40%,
+    #4338CA 60%,
+    #4F46E5 80%,
+    #6366F1 100%
+  );
+}
+
+.bg-gradient-warm {
+  background: linear-gradient(180deg,
+    #FFFBEB 0%,
+    #FEF3C7 50%,
+    #FFEDD5 100%
+  );
+}
+
+/* ============================================
+   GLOW EFFECTS
+   ============================================ */
+.glow-golden {
+  box-shadow: 
+    0 0 20px rgba(251, 191, 36, 0.4),
+    0 0 40px rgba(251, 191, 36, 0.2),
+    0 0 60px rgba(251, 191, 36, 0.1);
+}
+
+.glow-soft {
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.3);
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FEF3C7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #FBBF24, #F97316);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #F59E0B, #EA580C);
+}
+
+/* ============================================
+   TEXT SELECTION
+   ============================================ */
+::selection {
+  background-color: rgba(251, 191, 36, 0.3);
+  color: #78350F;
+}
+
+/* ============================================
+   CUSTOM ANIMATIONS
+   ============================================ */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-meteor {
+  animation: meteor 5s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Music player vinyl spin */
+.animate-vinyl {
+  animation: spin-slow 3s linear infinite;
+}
+
+.animate-vinyl.paused {
+  animation-play-state: paused;
+}
+
+/* Pulse ring for music player */
+.pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ============================================
+   PREMIUM ANIMATIONS
+   ============================================ */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  50% {
+    transform: translateY(-10px) translateX(-10px);
+  }
+  75% {
+    transform: translateY(-30px) translateX(5px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes shimmer-text {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes bounce-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scale-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Animation classes */
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-shimmer-text {
+  background-size: 200% auto;
+  animation: shimmer-text 3s linear infinite;
+}
+
+.animate-bounce-soft {
+  animation: bounce-soft 2s ease-in-out infinite;
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 20s linear infinite;
+}
+
+.animate-scale-pulse {
+  animation: scale-pulse 3s ease-in-out infinite;
+}
+
+/* Premium text gradient with shimmer */
+.text-gradient-shimmer {
+  background: linear-gradient(
+    90deg,
+    #B45309 0%,
+    #D97706 25%,
+    #FBBF24 50%,
+    #D97706 75%,
+    #B45309 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-text 4s linear infinite;
+}
